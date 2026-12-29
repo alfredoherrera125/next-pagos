@@ -1,3 +1,5 @@
+# next-pagos
+
 # Proyecto base Next.js
 
 Incluye Next.js (App Router), React, TypeScript y ESLint. Página inicial en español adaptable a móviles.
@@ -52,3 +54,4 @@ SESSION_SECRET=un_secreto_aleatorio_largo
 Reinicia el servidor después de crear o cambiar estas variables. El público puede ver el resumen. El registro de depósitos requiere la cuenta administradora. Los datos se guardan en `data/pagos.json`, archivo ignorado por Git.
 
 Esta persistencia en archivo local sirve para ejecutar el proyecto en una computadora o servidor Node con disco persistente. En plataformas serverless como Vercel, el filesystem no es persistente; para conservar datos ahí se necesita una base de datos o almacenamiento persistente.
+
