@@ -55,6 +55,10 @@ async function saveData(data: Data) {
 }
 
 export async function GET() {
+  const blobNotConnected = process.env.VERCEL === "1" && !process.env.BLOB_STORE_ID && !process.env.BLOB_READ_WRITE_TOKEN;
+  if (blobNotConnected) {
+    return NextResponse.json(seed, { headers: { "Cache-Control": "no-store", "X-Pagos-Storage": "not-connected" } });
+  }
   try { return NextResponse.json(await readData(), { headers: { "Cache-Control": "no-store" } }); }
   catch (error) {
     console.error("No se pudo leer el almacenamiento de pagos:", error);

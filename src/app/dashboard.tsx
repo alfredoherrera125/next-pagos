@@ -21,7 +21,17 @@ export default function Dashboard({ isAdmin, mode = "view" }: { isAdmin: boolean
   const [showNissanPayments, setShowNissanPayments] = useState(false);
   const [login, setLogin] = useState({ username: "", password: "" });
   const [admin, setAdmin] = useState(isAdmin);
-  useEffect(() => { fetch("/api/pagos", { cache: "no-store" }).then(r => r.json()).then(setData).catch(() => setError("No se pudieron cargar los pagos.")).finally(() => setLoaded(true)); }, []);
+  useEffect(() => {
+    fetch("/api/pagos", { cache: "no-store" })
+      .then(async response => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error ?? "No se pudieron cargar los pagos.");
+        setData(result as Data);
+        if (response.headers.get("X-Pagos-Storage") === "not-connected") setError("Vercel Blob aún no está conectado. Se muestran los datos iniciales; los cambios no se guardarán hasta conectar el almacenamiento.");
+      })
+      .catch(caught => setError(caught instanceof Error ? caught.message : "No se pudieron cargar los pagos."))
+      .finally(() => setLoaded(true));
+  }, []);
   const obligationNames = Object.keys(data.obligations);
   const committed = obligationNames.reduce((sum, name) => sum + data.obligations[name], 0);
   const paidByCategory = new Map(obligationNames.map(name => [name, data.entries.reduce((sum, entry) => sum + (entry.allocations?.[name] ?? (entry.category === name ? entry.amount : 0)), 0)]));  const deposited = data.entries.reduce((sum, entry) => sum + entry.amount, 0);
