@@ -1,0 +1,98 @@
+{
+    "obligations":  {
+                        "Pago Tarjeta Bolivariana":  561.24,
+                        "Avance de Tarjeta Volkswagen":  202.5,
+                        "Letras del carro Volkswagen":  7551.36,
+                        "Papeles AMT Volkswagen":  283.82,
+                        "Nissan":  11000
+                    },
+    "entries":  [
+                    {
+                        "date":  "2026-03-02",
+                        "concept":  "T1",
+                        "category":  "Pago Tarjeta Bolivariana",
+                        "amount":  100,
+                        "id":  1,
+                        "receipt":  "369078020900"
+                    },
+                    {
+                        "date":  "2026-04-14",
+                        "concept":  "T2",
+                        "category":  "Pago Tarjeta Bolivariana",
+                        "amount":  100,
+                        "id":  2,
+                        "receipt":  "2209623224"
+                    },
+                    {
+                        "id":  20,
+                        "date":  "2026-06-04",
+                        "concept":  "P1",
+                        "amount":  200,
+                        "category":  "Letras del carro Volkswagen"
+                    },
+                    {
+                        "id":  21,
+                        "date":  "2026-08-01",
+                        "concept":  "P2",
+                        "amount":  200,
+                        "category":  "Letras del carro Volkswagen"
+                    },
+                    {
+                        "id":  22,
+                        "date":  "2026-09-01",
+                        "concept":  "P3",
+                        "amount":  200,
+                        "category":  "Letras del carro Volkswagen"
+                    },
+                    {
+                        "id":  23,
+                        "date":  "2026-10-01",
+                        "concept":  "P4",
+                        "amount":  200,
+                        "category":  "Letras del carro Volkswagen"
+                    },
+                    {
+                        "id":  24,
+                        "date":  "2026-11-02",
+                        "concept":  "P5",
+                        "amount":  200,
+                        "category":  "Letras del carro Volkswagen"
+                    },
+                    {
+                        "id":  25,
+                        "date":  "2026-12-01",
+                        "concept":  "P6",
+                        "amount":  200,
+                        "category":  "Letras del carro Volkswagen"
+                    },
+                    {
+                        "id":  30,
+                        "date":  "2026-12-14",
+                        "concept":  "Pago 1",
+                        "amount":  6500,
+                        "category":  "Nissan"
+                    },
+                    {
+                        "id":  31,
+                        "date":  "2026-12-29",
+                        "concept":  "P7",
+                        "amount":  250,
+                        "category":  "Letras del carro Volkswagen",
+                        "allocations":  {
+                                            "Letras del carro Volkswagen":  200,
+                                            "Nissan":  50
+                                        }
+                    },
+                    {
+                        "id":  3,
+                        "date":  "2026-05-05",
+                        "concept":  "T3, TC1",
+                        "amount":  300,
+                        "category":  "Pago Tarjeta Bolivariana",
+                        "allocations":  {
+                                            "Pago Tarjeta Bolivariana":  100,
+                                            "Avance de Tarjeta Volkswagen":  200
+                                        }
+                    }
+                ]
+}
